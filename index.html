@@ -28,9 +28,10 @@ body{font-family:Barlow,system-ui,-apple-system,Roboto,sans-serif;color:var(--in
 padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 #fundo{position:fixed;inset:-60px;z-index:-1;pointer-events:none}
 main{max-width:960px;margin:0 auto;background:#fff;padding:14px 14px 40px;min-height:calc(100dvh - 28px)}
-header{text-align:center}
-header img{width:min(100%,460px);height:auto;display:block;margin:0 auto}
-h2{font:400 30px/1 var(--titulo);letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:22px 0 14px;text-align:center}
+h1{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+h1 span{position:relative;z-index:1;margin-bottom:6px;padding:5px 16px 2px;background:var(--ink);color:#fff;border-radius:8px;box-shadow:3px 4px 0 var(--verm);font:400 22px/1.1 var(--titulo);letter-spacing:5px;text-transform:uppercase;transform:rotate(-3deg)}
+h1 img{width:min(100%,400px);height:auto;display:block}
+h2{font:400 30px/1 var(--titulo);letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:18px 0 12px;text-align:center}
 h2::before,h2::after{content:"";flex:1;height:2px;background:#777}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -39,14 +40,15 @@ button{cursor:pointer;touch-action:manipulation}
 .btn.roxo{background:linear-gradient(var(--roxo2),#8a3ce0);color:#fff;box-shadow:3px 4px 0 var(--verm)}
 .btn.menta{background:var(--menta)}
 .btn:disabled{opacity:.5}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
-.cat{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:3px 4px 0 var(--ink);min-width:0}
-.cat[aria-pressed=true]{background:linear-gradient(var(--roxo2),#8a3ce0);color:#fff;box-shadow:3px 4px 0 var(--verm)}
-.icone{width:56px;height:56px;border-radius:50%;background:var(--menta);display:grid;place-items:center;border:2.5px solid var(--ink);color:var(--ink);overflow:hidden;flex:none}
-.icone svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:2px 4px 8px 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;max-width:220px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 14px 6px 7px;display:flex;align-items:center;gap:9px;text-align:left;box-shadow:2px 3px 0 var(--ink)}
+.cat[aria-pressed=true]{background:linear-gradient(var(--roxo2),#8a3ce0);color:#fff;box-shadow:2px 3px 0 var(--verm)}
+.icone{width:36px;height:36px;border-radius:10px;background:var(--menta);display:grid;place-items:center;border:2px solid var(--ink);color:var(--ink);overflow:hidden;flex:none;font:400 21px/1 var(--titulo);text-transform:uppercase}
 .icone img{width:100%;height:100%;object-fit:cover}
-.cat b{font:400 19px/1.05 var(--titulo);letter-spacing:.8px;text-transform:uppercase;overflow-wrap:anywhere}
-.cat small{font-size:12px;font-weight:500;opacity:.8}
+.cat span:last-child{display:flex;flex-direction:column;min-width:0}
+.cat b{font:400 18px/1.1 var(--titulo);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat small{font-size:11px;font-weight:500;opacity:.8;white-space:nowrap}
 .filtros{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:6px 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:14px}
@@ -77,9 +79,6 @@ dialog form{padding:18px 16px max(18px,env(safe-area-inset-bottom));display:flex
 dialog h2{margin:0}
 label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
 .dica{font-size:13px;color:var(--cinza);line-height:1.4}
-.icones{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
-.icones button{background:none;border:3px solid transparent;border-radius:16px;padding:2px;display:grid;place-items:center}
-.icones button[aria-pressed=true]{border-color:var(--roxo)}
 .linha{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding-bottom:8px}
 .linha b{flex:1;min-width:0;overflow-wrap:anywhere}
 .linha .chip{padding:4px 12px}
@@ -109,7 +108,7 @@ label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
 </svg>
 
 <main>
-  <header><img src="logo.png" alt="Wishlist do Brenin" width="796" height="462"></header>
+  <header><h1><span>Wishlist do</span><img src="brenin.png" alt="Brenin" width="787" height="235"></h1></header>
   <div class="dono" id="barraDono" hidden>
     <button class="btn roxo" data-acao="novo-item">+ Item</button>
     <button class="btn menta" data-acao="categorias">Categorias</button>
@@ -138,26 +137,10 @@ label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
 const $ = s => document.querySelector(s);
 const PRIORIDADES = {sonho:'Sonho', preciso:'Preciso', gostaria:'Gostaria'};
 
-/* ===== ÍCONES: para mudar o padrão visual, edite apenas este bloco ===== */
-const ICONES = {
-  coracao:'<path d="M16 27S4 20 4 11.500C4 5 12 3 16 9c4-6 12-4 12 2.500C28 20 16 27 16 27z"/>',
-  roupa:'<path d="M11 5L3 10l3 6 3-1v12h14V15l3 1 3-6-8-5c-1 5-9 5-10 0z"/>',
-  carro:'<path d="M3 22v-6l5-1 4-6h9l4 6 4 2v5h-3M12 22h8M9 15h16"/><circle cx="8.500" cy="22" r="3"/><circle cx="23.500" cy="22" r="3"/>',
-  game:'<path d="M9 9h14c5 0 8 15 4 16-3 1-5-5-7-5h-8c-2 0-4 6-7 5-4-1-1-16 4-16zM10 13v6M7 16h6"/><path d="M22 14h.1M24 18h.1"/>',
-  casa:'<path d="M10 4h12l4 12H6zM16 16v11M10 28h12"/>',
-  variados:'<path d="M16 3l6 10H10z"/><circle cx="9" cy="23" r="5.500"/><path d="M19 18h10v10H19z"/>',
-  estrela:'<path d="M16 3l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z"/>',
-  presente:'<path d="M4 11h24v6H4zM7 17v11h18V17M16 11v17M16 11c-9 0-8-10 0 0 8-10 9 0 0 0"/>',
-  tenis:'<path d="M3 24V10l7 1c1 5 5 4 7 3l5 5c4 1 7 2 7 5zM3 20h25M17 15l-3 3"/>',
-  fone:'<path d="M5 22v-6a11 11 0 0122 0v6"/><path d="M5 19h5v9H5zM22 19h5v9h-5z"/>',
-  livro:'<path d="M16 8C12 5 7 5 3 6v19c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2v19"/>',
-  caveira:'<path d="M16 3C8 3 4 9 4 15c0 4 2 6 5 7v6h14v-6c3-1 5-3 5-7 0-6-4-12-12-12zM13 28v-3M19 28v-3"/><circle cx="11" cy="15" r="2.500"/><circle cx="21" cy="15" r="2.500"/>'
-};
-
 const PADRAO = {categorias:[
-  ['favoritos','Favoritos','coracao'],['roupas','Roupas','roupa'],['hot-wheels','Hot Wheels','carro'],
-  ['games','Games','game'],['decoracao','Decoração','casa'],['variados','Variados','variados']
-].map(([id,titulo,icone])=>({id,titulo,icone})), itens:[]};
+  ['favoritos','Favoritos'],['roupas','Roupas'],['hot-wheels','Hot Wheels'],
+  ['games','Games'],['decoracao','Decoração'],['variados','Variados']
+].map(([id,titulo])=>({id,titulo,icone:''})), itens:[]};
 
 let dados = structuredCloneSafe(PADRAO), filtroCat = '', filtroPri = '', gh = null;
 const fotosLocais = {};
@@ -186,9 +169,10 @@ function aviso(t, ms=4500){
   clearTimeout(timer); timer=setTimeout(()=>a.hidden=true, ms);
 }
 
-function iconeHTML(i){
-  return `<span class="icone">${String(i).startsWith('data:image/') ? `<img src="${esc(i)}" alt="">` :
-    `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONES[i] || ICONES.estrela}</svg>`}</span>`;
+// ícone = imagem enviada; sem imagem, mostra a inicial da categoria
+function iconeHTML(c){
+  const img = String(c?.icone||'').startsWith('data:image/');
+  return `<span class="icone" aria-hidden="true">${img ? `<img src="${esc(c.icone)}" alt="">` : esc(Array.from(c?.titulo||'?')[0])}</span>`;
 }
 
 /* ===== TELA ===== */
@@ -196,8 +180,8 @@ function desenhar(){
   if(filtroCat && !dados.categorias.some(c=>c.id===filtroCat)) filtroCat='';
   const total = id => dados.itens.filter(i=>!id || i.categoria===id).length;
   const n = q => `${q} ${q===1?'item':'itens'}`;
-  $('#cats').innerHTML = [{id:'',titulo:'Tudo',icone:'caveira'},...dados.categorias].map(c=>
-    `<button class="cat" data-acao="cat" data-id="${esc(c.id)}" aria-pressed="${filtroCat===c.id}">${iconeHTML(c.icone)}<b>${esc(c.titulo)}</b><small>${n(total(c.id))}</small></button>`).join('');
+  $('#cats').innerHTML = [{id:'',titulo:'Tudo'},...dados.categorias].map(c=>
+    `<button class="cat" data-acao="cat" data-id="${esc(c.id)}" aria-pressed="${filtroCat===c.id}">${iconeHTML(c)}<span><b>${esc(c.titulo)}</b><small>${n(total(c.id))}</small></span></button>`).join('');
   $('#filtros').innerHTML = [['','Todas as prioridades'],...Object.entries(PRIORIDADES)].map(([k,v])=>
     `<button class="chip" data-acao="pri" data-id="${k}" aria-pressed="${filtroPri===k}">${v}</button>`).join('');
   const atual = dados.categorias.find(c=>c.id===filtroCat);
@@ -215,12 +199,12 @@ function desenhar(){
     const src = fotosLocais[i.foto] || i.foto;
     const link = urlSegura(i.link);
     return `<article class="item">
-      <div class="foto">${iconeHTML(cat?.icone)}${src?`<img src="${esc(src)}" alt="${esc(i.nome)}" loading="lazy" data-foto="${esc(i.foto)}">`:''}
+      <div class="foto">${iconeHTML(cat)}${src?`<img src="${esc(src)}" alt="${esc(i.nome)}" loading="lazy" data-foto="${esc(i.foto)}">`:''}
         <span class="selo p-${esc(i.prioridade)}">${PRIORIDADES[i.prioridade]||''}</span></div>
       <div class="corpo"><span class="tag">${esc(cat?.titulo)}</span><h3>${esc(i.nome)}</h3>
         ${i.descricao?`<p>${esc(i.descricao)}</p>`:''}
         <div class="preco">${dinheiro(i.preco)}</div>
-        ${link?`<a class="btn roxo" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Ver produto ↗</a>`:''}
+        ${link?`<a class="btn roxo" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Ver produto</a>`:''}
         ${gh?`<div class="acoes"><button class="btn" data-acao="editar" data-id="${esc(i.id)}">Editar</button><button class="btn" data-acao="excluir" data-id="${esc(i.id)}">Excluir</button></div>`:''}
       </div></article>`;
   }).join('') || `<div class="vazio" style="grid-column:1/-1">Nenhum item por aqui ainda.</div>`;
@@ -353,18 +337,17 @@ function formItem(id){
 }
 
 function formCategorias(){
-  abrir('Categorias', dados.categorias.map(c=>`<div class="linha">${iconeHTML(c.icone)}<b>${esc(c.titulo)}</b>
+  abrir('Categorias', dados.categorias.map(c=>`<div class="linha">${iconeHTML(c)}<b>${esc(c.titulo)}</b>
     <button type="button" class="chip" data-acao="editar-cat" data-id="${esc(c.id)}">Editar</button>
-    <button type="button" class="chip" data-acao="excluir-cat" data-id="${esc(c.id)}" aria-label="Excluir ${esc(c.titulo)}">✕</button></div>`).join('')+
+    <button type="button" class="chip" data-acao="excluir-cat" data-id="${esc(c.id)}" >Excluir</button></div>`).join('')+
     `<button type="button" class="btn menta" data-acao="editar-cat" data-id="">+ Nova categoria</button>`);
 }
 function formCategoria(id){
-  const c=dados.categorias.find(x=>x.id===id) || {titulo:'',icone:'estrela'};
+  const c=dados.categorias.find(x=>x.id===id) || {titulo:'',icone:''};
   let icone=c.icone;
   abrir(id?'Editar categoria':'Nova categoria', `
     <label>Título<input name="titulo" value="${esc(c.titulo)}" maxlength="30"></label>
-    <div class="icones">${Object.keys(ICONES).map(k=>`<button type="button" data-icone="${k}" aria-label="Ícone ${k}" aria-pressed="${k===icone}">${iconeHTML(k)}</button>`).join('')}</div>
-    <label>Ou envie seu próprio ícone<input name="arquivo" type="file" accept="image/*"></label>`,
+    <label>Ícone em imagem (opcional)<input name="arquivo" type="file" accept="image/*"></label>`,
   async f=>{
     const titulo=f.get('titulo').trim(); if(!titulo) throw new Error('Dê um título à categoria.');
     const arq=f.get('arquivo'); if(arq && arq.size) icone=await reduzir(arq,128,'image/png');
@@ -372,10 +355,6 @@ function formCategoria(id){
     await salvar(d=>{const p=d.categorias.findIndex(x=>x.id===nova.id); p<0?d.categorias.push(nova):d.categorias[p]=nova}, `Categoria: ${titulo}`);
     formCategorias();
   });
-  $('#modal .icones').onclick=e=>{
-    const b=e.target.closest('[data-icone]'); if(!b) return; icone=b.dataset.icone;
-    $('#modal .icones').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  };
 }
 
 document.addEventListener('click', async e=>{

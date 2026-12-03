@@ -1,0 +1,35 @@
+{
+  "categorias": [
+    {
+      "id": "favoritos",
+      "titulo": "Favoritos",
+      "icone": "coracao"
+    },
+    {
+      "id": "roupas",
+      "titulo": "Roupas",
+      "icone": "roupa"
+    },
+    {
+      "id": "hot-wheels",
+      "titulo": "Hot Wheels",
+      "icone": "carro"
+    },
+    {
+      "id": "games",
+      "titulo": "Games",
+      "icone": "game"
+    },
+    {
+      "id": "decoracao",
+      "titulo": "Decoração",
+      "icone": "casa"
+    },
+    {
+      "id": "variados",
+      "titulo": "Variados",
+      "icone": "variados"
+    }
+  ],
+  "itens": []
+}

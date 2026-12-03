@@ -31,5 +31,17 @@
       "icone": "variados"
     }
   ],
-  "itens": []
+  "itens": [
+    {
+      "id": "mx7rw3zebpsl",
+      "nome": "teste",
+      "categoria": "decoracao",
+      "prioridade": "gostaria",
+      "preco": 99999999999.999,
+      "descricao": "teste",
+      "link": "https://vt.tiktok.com/ZS95M5uh6PCfu-TdCVk/",
+      "foto": "images/mx7rw40u5s3p.jpg",
+      "criado": 1796315538218
+    }
+  ]
 }

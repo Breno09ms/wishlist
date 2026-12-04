@@ -16,6 +16,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
+@font-face{font-family:Audiowide;src:url(fonts/audiowide.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Bebas Neue';src:url(fonts/bebas.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2) format('woff2');font-display:swap}
@@ -24,13 +25,14 @@
 --titulo:'Bebas Neue','Oswald','Arial Narrow',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
-body{font-family:Barlow,system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#fff;min-height:100vh;min-height:100dvh;
-padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-#fundo{position:fixed;inset:-60px;z-index:-1;pointer-events:none}
-main{max-width:960px;margin:0 auto;background:#fff;padding:14px 14px 40px;min-height:calc(100dvh - 28px)}
-h1{display:flex;flex-direction:column;align-items:center;padding-top:6px}
-h1 span{position:relative;z-index:1;margin-bottom:6px;padding:5px 16px 2px;background:var(--ink);color:#fff;border-radius:8px;box-shadow:3px 4px 0 var(--verm);font:400 22px/1.1 var(--titulo);letter-spacing:5px;text-transform:uppercase;transform:rotate(-3deg)}
-h1 img{width:min(100%,400px);height:auto;display:block}
+body{font-family:Barlow,system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#fff;min-height:100vh;min-height:100dvh}
+header{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 26px) max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+#fundo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.placa{position:relative;max-width:960px;margin:0 auto;background:#fff;padding:14px 8px 0}
+main{max-width:960px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{display:flex;flex-direction:column;align-items:center}
+.letreiro{width:min(66%,260px);height:auto;margin:2px 0 6px;overflow:visible}
+h1 img{width:min(100%,460px);height:auto;display:block}
 h2{font:400 30px/1 var(--titulo);letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:18px 0 12px;text-align:center}
 h2::before,h2::after{content:"";flex:1;height:2px;background:#777}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -40,13 +42,18 @@ button{cursor:pointer;touch-action:manipulation}
 .btn.roxo{background:linear-gradient(var(--roxo2),#8a3ce0);color:#fff;box-shadow:3px 4px 0 var(--verm)}
 .btn.menta{background:var(--menta)}
 .btn:disabled{opacity:.5}
-.cats{display:flex;gap:10px;overflow-x:auto;padding:2px 4px 8px 2px;scrollbar-width:none}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px 2px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;max-width:220px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 14px 6px 7px;display:flex;align-items:center;gap:9px;text-align:left;box-shadow:2px 3px 0 var(--ink)}
 .cat[aria-pressed=true]{background:linear-gradient(var(--roxo2),#8a3ce0);color:#fff;box-shadow:2px 3px 0 var(--verm)}
-.icone{width:36px;height:36px;border-radius:10px;background:var(--menta);display:grid;place-items:center;border:2px solid var(--ink);color:var(--ink);overflow:hidden;flex:none;font:400 21px/1 var(--titulo);text-transform:uppercase}
-.icone img{width:100%;height:100%;object-fit:cover}
-.cat span:last-child{display:flex;flex-direction:column;min-width:0}
+.icone{position:relative;width:40px;height:40px;border-radius:14px;background:linear-gradient(150deg,#efe6ff 10%,#c9a2fa 62%,#8ff5df);display:grid;place-items:center;border:2px solid #1c0b38;box-shadow:2px 3px 0 var(--menta);color:#1c0b38;flex:none;margin-right:2px}
+.icone svg{width:30px;height:30px;overflow:visible;fill:#fff;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icone svg .a{fill:var(--menta)}.icone svg .k{fill:currentColor;stroke:none}.icone svg .b{fill:#fff;stroke:none}.icone svg .n{fill:none}
+.icones{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.icones button{background:none;border:3px solid transparent;border-radius:14px;padding:3px;display:grid;place-items:center}
+.icones button[aria-pressed=true]{border-color:var(--roxo)}
+.icone img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.cat>span:last-child{display:flex;flex-direction:column;min-width:0}
 .cat b{font:400 18px/1.1 var(--titulo);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cat small{font-size:11px;font-weight:500;opacity:.8;white-space:nowrap}
 .filtros{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
@@ -70,7 +77,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:36px;background:#ff
 .preco{font:400 30px/1 var(--titulo);margin-top:auto;padding-top:4px}
 .acoes{display:flex;gap:10px}.acoes .btn{flex:1}
 .vazio{text-align:center;padding:36px 16px;border:2px dashed #999;border-radius:18px;color:var(--cinza)}
-.dono{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.dono{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 footer{text-align:center;margin-top:36px}
 footer button{background:none;border:0;color:#999;font-size:13px;min-height:44px;padding:0 16px;text-decoration:underline}
 dialog{border:3px solid var(--ink);border-radius:22px;width:min(520px,calc(100% - 20px));max-height:92vh;max-height:92dvh;margin:auto;padding:0;box-shadow:6px 7px 0 var(--roxo);color:var(--ink);background:#fff}
@@ -84,31 +91,28 @@ label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
 .linha .chip{padding:4px 12px}
 #aviso{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;width:max-content;max-width:calc(100% - 28px);font-size:14px;border:0;margin:0;inset:auto auto max(18px,env(safe-area-inset-bottom)) 50%}
 [hidden]{display:none!important}
-@media (min-width:700px){main{padding:24px 34px 50px}body{padding:34px}}
+@media (min-width:700px){header{padding-top:34px;padding-left:34px;padding-right:34px}}
 </style>
 </head>
 <body>
-<svg id="fundo" width="100%" height="100%" aria-hidden="true" style="width:calc(100% + 120px);height:calc(100% + 120px)">
+<header>
+  <svg id="fundo" width="100%" height="100%" aria-hidden="true">
   <defs>
-    <pattern id="runas" width="150" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-      <g fill="none" stroke="#8d8d8d" stroke-width="2.6" stroke-linecap="round">
-        <g id="nome">
-          <path d="M4 8v24M4 8l11 6-11 6 12 6-12 6"/>
-          <path d="M24 32V8l12 7-12 7 12 10"/>
-          <path d="M56 8L43 12v16l13 4M43 20h9"/>
-          <path d="M64 32V8l12 24V8"/>
-          <path d="M86 16v16M85 8l2 1"/>
-          <path d="M96 32V8l12 24V8"/>
-        </g>
-        <use href="#nome" x="75" y="38"/><use href="#nome" x="-75" y="38"/>
-      </g>
+    <pattern id="runas" width="480" height="140" patternUnits="userSpaceOnUse" patternTransform="scale(.36) rotate(-31.2)">
+      <image href="fundo.png" x="0" y="0" width="217.0" height="63.5"/><image href="fundo.png" x="240" y="70" width="217.0" height="63.5"/>
     </pattern>
   </defs>
   <rect width="100%" height="100%" fill="url(#runas)"/>
 </svg>
+  <div class="placa"><h1><svg class="letreiro" viewBox="0 2 300 44" role="img" aria-label="Wishlist do">
+  <text x="150" y="35" text-anchor="middle" textLength="226" lengthAdjust="spacingAndGlyphs" font-family="Audiowide, sans-serif" font-size="25" stroke-linejoin="round" fill="#2ff0c6" stroke="#2ff0c6" stroke-width="7" transform="translate(2 3)">WISHLIST DO</text>
+  <text x="150" y="35" text-anchor="middle" textLength="226" lengthAdjust="spacingAndGlyphs" font-family="Audiowide, sans-serif" font-size="25" stroke-linejoin="round" fill="#1c0b38" stroke="#1c0b38" stroke-width="6.500">WISHLIST DO</text>
+  <text x="150" y="35" text-anchor="middle" textLength="226" lengthAdjust="spacingAndGlyphs" font-family="Audiowide, sans-serif" font-size="25" stroke-linejoin="round" fill="#b884f5">WISHLIST DO</text>
+  <path transform="translate(21 17) scale(1.0)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10z" fill="#b566f2" stroke="#1c0b38" stroke-width="1.00"/><path transform="translate(280 31) scale(1.0)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10z" fill="#2ff0c6" stroke="#1c0b38" stroke-width="1.00"/><path transform="translate(272 10) scale(0.5)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10z" fill="#fff" stroke="#1c0b38" stroke-width="2.00"/><path transform="translate(30 38) scale(0.45)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10z" fill="#fff" stroke="#1c0b38" stroke-width="2.22"/>
+</svg><img src="brenin.png" alt="Brenin" width="787" height="235"></h1></div>
+</header>
 
 <main>
-  <header><h1><span>Wishlist do</span><img src="brenin.png" alt="Brenin" width="787" height="235"></h1></header>
   <div class="dono" id="barraDono" hidden>
     <button class="btn roxo" data-acao="novo-item">+ Item</button>
     <button class="btn menta" data-acao="categorias">Categorias</button>
@@ -136,6 +140,23 @@ label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
 'use strict';
 const $ = s => document.querySelector(s);
 const PRIORIDADES = {sonho:'Sonho', preciso:'Preciso', gostaria:'Gostaria'};
+
+/* ===== ÍCONES estilo Y2K (classes: a = verde-água, k = escuro, b = branco, n = só traço). Edite apenas este bloco ===== */
+const ICONES = {
+  coracao:'<path d="M16 28C9 24 3 19 3 12.500C3 8 6 5 10 5c3 0 5 1.500 6 4 1-2.500 3-4 6-4 4 0 7 3 7 7.500C29 19 23 24 16 28z"/><path class="n" d="M7.500 12.500c0-2 1.500-3.500 3.500-3.500"/>',
+  roupa:'<path d="M11 5c1 4 9 4 10 0l5 2c2.500 1 5 6 4 8s-3 2.500-5 1.500V25c0 2-1.500 3-3.500 3h-11C8.500 28 7 27 7 25v-8.500c-2 1-4 .5-5-1.500s1.500-7 4-8z"/><path class="a" d="M7 17.500h18v4H7z"/><path class="n" d="M7 12v4.500M25 12v4.500"/>',
+  carro:'<g transform="translate(0 -2)"><path class="n" d="M28 17v-5M31.500 18v-6"/><path class="n" d="M25.500 11.500h8"/><path d="M0 22v-2.500c0-2 2-3 5-3.500l5-1c3-4 5.500-5.500 9.500-5.500 3 0 5 2 8 6l3.500 1c1.500.5 2 1.500 2 3V22c0 1-1 2-2 2H2c-1 0-2-1-2-2z"/><path class="a" d="M12.500 15c2-2.500 3.500-3.200 6-3.200V15zM21 11.800c1.800.3 3 1.400 4.500 3.200H21z"/><path class="n" d="M1 19h3.500"/><circle class="k" cx="8" cy="23.5" r="4.2"/><circle class="k" cx="25" cy="23.5" r="4.2"/><circle class="b" cx="8" cy="23.5" r="1.7"/><circle class="b" cx="25" cy="23.5" r="1.7"/></g>',
+  game:'<path d="M10 8h12c5 0 8 6 8 12 0 4-1.500 6-4 6s-3.500-4-6-4h-8c-2.500 0-3.500 4-6 4s-4-2-4-6c0-6 3-12 8-12z"/><path class="n" d="M10 12v6M7 15h6"/><circle class="a" cx="21" cy="13" r="2"/><circle class="a" cx="24.5" cy="17.5" r="2"/>',
+  casa:'<path d="M12 5h8l3.500 17h-15z"/><path class="a" d="M12 5c0-4 8-4 8 0z"/><path class="a" d="M8.500 22h15l2 6c0 1-1 1.500-2 1.500h-15c-1 0-2-.5-2-1.500z"/><circle class="a" cx="15" cy="10.5" r="2"/><circle class="a" cx="17" cy="17" r="2.8"/>',
+  variados:'<path d="M16 10c0-9 12-6 8 1 9-2 9 12 0 10 5 8-8 12-8 3 0 9-13 5-8-3-9 2-9-12 0-10-4-7 8-10 8-1z"/><circle class="a" cx="16" cy="16" r="3.8"/>',
+  estrela:'<path d="M16 3.500c2 0 3 6 5 7.500s8 .5 8.500 2.500-5 4.500-5.500 6.500 2.500 8 .5 9-6-3-8.500-3-6.500 4-8.500 3 1-7 .5-9-6-4.500-5.500-6.500 6.500-1 8.500-2.500 3-7.500 5-7.500z"/>',
+  presente:'<path d="M6 16h20v9c0 2-1 3-3 3H9c-2 0-3-1-3-3z"/><path d="M5 11h22c1.500 0 2 1 2 2v3H3v-3c0-1 .5-2 2-2z"/><path class="a" d="M13.500 11h5v17h-5z"/><path class="n" d="M16 11C13 3 4 5 9 11M16 11c3-8 12-6 7 0"/>',
+  tenis:'<path d="M4 10c0-2 2-2 3-1 2 3 4 4 6 3l3-2c1-1 2 0 2.500 1l3 5c5 .5 8.500 2.500 8.500 7H4z"/><path class="a" d="M3 22h27c0 4-2 6-5 6H7c-3 0-4-2-4-6z"/><path class="n" d="M13.500 17l3-2M16.500 20l3-2"/>',
+  fone:'<path class="n" d="M6 20v-5C6 2 26 2 26 15v5"/><rect x="3" y="17" width="8.500" height="12" rx="4.200"/><rect x="20.500" y="17" width="8.500" height="12" rx="4.200"/><path class="n" d="M7.500 21v4M24.500 21v4"/>',
+  livro:'<path d="M16 8c-3-3-8-4-12-2v19c4-2 9-1 12 2 3-3 8-4 12-2V6c-4-2-9-1-12 2z"/><path class="n" d="M16 8v19"/><path class="a" d="M20.500 6.500V16l2.500-2.500 2.500 2.500V5.500z"/>',
+  caveira:'<path d="M16 4C8.500 4 4 9 4 15c0 4 2 6.500 5 8v2c0 2 1.500 3.500 3.500 3.500h7c2 0 3.500-1.500 3.500-3.500v-2c3-1.500 5-4 5-8 0-6-4.500-11-12-11z"/><ellipse class="k" cx="11.500" cy="15.500" rx="3" ry="3.600"/><ellipse class="k" cx="20.500" cy="15.500" rx="3" ry="3.600"/><path class="n" d="M16 20.500v.5M13.500 24.500v4M18.500 24.500v4"/>'
+};
+const POR_CATEGORIA = {favoritos:'coracao',roupas:'roupa','hot-wheels':'carro',games:'game',decoracao:'casa',variados:'variados'};
 
 const PADRAO = {categorias:[
   ['favoritos','Favoritos'],['roupas','Roupas'],['hot-wheels','Hot Wheels'],
@@ -169,10 +190,10 @@ function aviso(t, ms=4500){
   clearTimeout(timer); timer=setTimeout(()=>a.hidden=true, ms);
 }
 
-// ícone = imagem enviada; sem imagem, mostra a inicial da categoria
+const chaveIcone = c => ICONES[c?.icone] ? c.icone : (POR_CATEGORIA[c?.id] || 'estrela');
 function iconeHTML(c){
   const img = String(c?.icone||'').startsWith('data:image/');
-  return `<span class="icone" aria-hidden="true">${img ? `<img src="${esc(c.icone)}" alt="">` : esc(Array.from(c?.titulo||'?')[0])}</span>`;
+  return `<span class="icone" aria-hidden="true">${img ? `<img src="${esc(c.icone)}" alt="">` : `<svg viewBox="0 0 32 32">${ICONES[chaveIcone(c)]}</svg>`}</span>`;
 }
 
 /* ===== TELA ===== */
@@ -180,7 +201,7 @@ function desenhar(){
   if(filtroCat && !dados.categorias.some(c=>c.id===filtroCat)) filtroCat='';
   const total = id => dados.itens.filter(i=>!id || i.categoria===id).length;
   const n = q => `${q} ${q===1?'item':'itens'}`;
-  $('#cats').innerHTML = [{id:'',titulo:'Tudo'},...dados.categorias].map(c=>
+  $('#cats').innerHTML = [{id:'',titulo:'Tudo',icone:'caveira'},...dados.categorias].map(c=>
     `<button class="cat" data-acao="cat" data-id="${esc(c.id)}" aria-pressed="${filtroCat===c.id}">${iconeHTML(c)}<span><b>${esc(c.titulo)}</b><small>${n(total(c.id))}</small></span></button>`).join('');
   $('#filtros').innerHTML = [['','Todas as prioridades'],...Object.entries(PRIORIDADES)].map(([k,v])=>
     `<button class="chip" data-acao="pri" data-id="${k}" aria-pressed="${filtroPri===k}">${v}</button>`).join('');
@@ -344,10 +365,11 @@ function formCategorias(){
 }
 function formCategoria(id){
   const c=dados.categorias.find(x=>x.id===id) || {titulo:'',icone:''};
-  let icone=c.icone;
+  let icone=String(c.icone).startsWith('data:image/') ? c.icone : chaveIcone(c);
   abrir(id?'Editar categoria':'Nova categoria', `
     <label>Título<input name="titulo" value="${esc(c.titulo)}" maxlength="30"></label>
-    <label>Ícone em imagem (opcional)<input name="arquivo" type="file" accept="image/*"></label>`,
+    <div class="icones">${Object.keys(ICONES).map(k=>`<button type="button" data-icone="${k}" aria-label="Ícone ${k}" aria-pressed="${k===icone}">${iconeHTML({icone:k})}</button>`).join('')}</div>
+    <label>Ou envie seu próprio ícone<input name="arquivo" type="file" accept="image/*"></label>`,
   async f=>{
     const titulo=f.get('titulo').trim(); if(!titulo) throw new Error('Dê um título à categoria.');
     const arq=f.get('arquivo'); if(arq && arq.size) icone=await reduzir(arq,128,'image/png');
@@ -355,6 +377,10 @@ function formCategoria(id){
     await salvar(d=>{const p=d.categorias.findIndex(x=>x.id===nova.id); p<0?d.categorias.push(nova):d.categorias[p]=nova}, `Categoria: ${titulo}`);
     formCategorias();
   });
+  $('#modal .icones').onclick=e=>{
+    const b=e.target.closest('[data-icone]'); if(!b) return; icone=b.dataset.icone;
+    $('#modal .icones').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  };
 }
 
 document.addEventListener('click', async e=>{
